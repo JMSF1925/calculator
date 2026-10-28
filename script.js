@@ -123,21 +123,21 @@ equal.addEventListener("click", () => {
     }
 })*/
 
-/*changeSignal.addEventListener("click", () => {
+changeSignal.addEventListener("click", () => {
     if(display.value != "0" && display.value.charAt(0) != "-")
     {
         display.value = "-" + display.value;
-        firstNumber = display.value;
+        firstNumber = Number(display.value);
         console.log(firstNumber);
     }
     else if(display.value != "0" && display.value.charAt(0) == "-")
     {
         let tempDisplay = display.value.slice(1);
         display.value = tempDisplay;
-        firstNumber = display.value;
+        firstNumber = Number(display.value);
         console.log(firstNumber);
     }
-})*/
+})
 
 function add(...values)
 {
