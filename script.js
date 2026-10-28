@@ -113,15 +113,16 @@ equal.addEventListener("click", () => {
     }
 });
 
-/*percentage.addEventListener("click", () => {
-    if(!display.value.includes("%"))
+percentage.addEventListener("click", () => {
+    if(display.value != "0")
     {
-        display.value += percentage.textContent;
-        firstNumber = display.value;
+        let temporary = Number(display.value / 100);
+        display.value = temporary.toString();
+        firstNumber = Number(display.value);
         console.log(firstNumber);
         clear.textContent = "C";
     }
-})*/
+})
 
 changeSignal.addEventListener("click", () => {
     if(display.value != "0" && display.value.charAt(0) != "-")
