@@ -66,7 +66,10 @@ clear.addEventListener("click", () => {
     {
         display.value = "0";
         firstNumber = Number(display.value);
+        secNumber = undefined;
+        operatorAuxilar = undefined;
         console.log(firstNumber);
+        console.log(`Segundo número ${secNumber}`);
         clear.textContent = "AC";
     }
 });
