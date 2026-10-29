@@ -88,8 +88,16 @@ operators.forEach((operation) => {
         else
         {
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
-            display.value = tempNumber.toString();
-            secNumber = tempNumber;
+
+            if(!Number.isInteger(tempNumber))
+            {
+                display.value = tempNumber.toFixed(5);
+            }
+            else
+            {
+                display.value = tempNumber.toString();
+            }
+            secNumber = Number(display.value);
             firstNumber = undefined;
             console.log(firstNumber);
             console.log(`Segundo número ${secNumber}`);
@@ -104,8 +112,17 @@ equal.addEventListener("click", () => {
     if(operatorAuxilar !== undefined)
     {
         tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
-        display.value = tempNumber.toString();
-        secNumber = tempNumber;
+        
+        if(!Number.isInteger(tempNumber))
+        {
+            display.value = tempNumber.toFixed(5);
+        }
+        else
+        {
+            display.value = tempNumber.toString();
+        }
+
+        secNumber = Number(display.value);
         firstNumber = undefined;
         console.log(firstNumber);
         console.log(`Segundo número ${secNumber}`);
