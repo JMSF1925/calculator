@@ -88,6 +88,16 @@ operators.forEach((operation) => {
             console.log(firstNumber);
             console.log(`Segundo número ${secNumber}`);
         }
+        else if(operatorAuxilar === "/" && firstNumber === 0)
+        {
+            display.value = "ERROR";
+            firstNumber = undefined;
+            secNumber = undefined;
+            operatorAuxilar = undefined;
+            console.log(firstNumber);
+            console.log(`Segundo número ${secNumber}`);
+            clear.textContent = "AC";
+        }
         else
         {
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
@@ -114,23 +124,37 @@ operators.forEach((operation) => {
 equal.addEventListener("click", () => {
     if(operatorAuxilar !== undefined)
     {
-        tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
-        
-        if(!Number.isInteger(tempNumber))
+        if(operatorAuxilar === "/" && firstNumber === 0)
         {
-            display.value = tempNumber.toFixed(5);
+            display.value = "ERROR";
+            firstNumber = undefined;
+            secNumber = undefined;
+            operatorAuxilar = undefined;
+            console.log(firstNumber);
+            console.log(`Segundo número ${secNumber}`);
+            clear.textContent = "AC";
         }
         else
         {
-            display.value = tempNumber.toString();
-        }
+            tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
+        
+            if(!Number.isInteger(tempNumber))
+            {
+                display.value = tempNumber.toFixed(5);
+            }
+            else
+            {
+                display.value = tempNumber.toString();
+            }
 
-        secNumber = Number(display.value);
-        firstNumber = undefined;
-        console.log(firstNumber);
-        console.log(`Segundo número ${secNumber}`);
-        operatorAuxilar = undefined;
+            secNumber = Number(display.value);
+            firstNumber = undefined;
+            console.log(firstNumber);
+            console.log(`Segundo número ${secNumber}`);
+            operatorAuxilar = undefined;
+        }
     }
+    
 });
 
 percentage.addEventListener("click", () => {
