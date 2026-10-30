@@ -98,7 +98,11 @@ operators.forEach((operation) => {
             console.log(`Segundo número ${secNumber}`);
             clear.textContent = "AC";
         }
-        else
+        else if(operatorAuxilar !== undefined && firstNumber === undefined)
+        {
+            operatorAuxilar = operation.textContent;
+        }
+        else if(operatorAuxilar !== undefined && firstNumber !== undefined)
         {
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
 
@@ -134,7 +138,11 @@ equal.addEventListener("click", () => {
             console.log(`Segundo número ${secNumber}`);
             clear.textContent = "AC";
         }
-        else
+        else if(operatorAuxilar !== undefined && firstNumber === undefined)
+        {
+            operatorAuxilar = operation.textContent;
+        }
+        else if(operatorAuxilar !== undefined && firstNumber !== undefined)
         {
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
         
@@ -153,6 +161,7 @@ equal.addEventListener("click", () => {
             console.log(`Segundo número ${secNumber}`);
             operatorAuxilar = undefined;
         }
+        
     }
     
 });
