@@ -13,22 +13,18 @@ const changeSignal = document.querySelector("#change");
 const operators = document.querySelectorAll(".operator");
 const equal = document.querySelector("#equal");
 
-console.log(firstNumber);
-
 digits.forEach((digit) => {
     digit.addEventListener("click", () => {
         if(display.value === "0" || firstNumber === undefined)
         {
             display.value = digit.textContent;
             firstNumber = Number(display.value);
-            console.log(firstNumber);
             clear.textContent = "C";
         }
         else
         {
             display.value += digit.textContent;
             firstNumber = Number(display.value);
-            console.log(firstNumber);
             clear.textContent = "C";
         }
     });
@@ -49,7 +45,6 @@ deleteDigit.addEventListener("click", () => {
     {
         display.value = "0";
         firstNumber = Number(display.value);
-        console.log(firstNumber);
         clear.textContent = "AC";
     }
     else
@@ -57,7 +52,6 @@ deleteDigit.addEventListener("click", () => {
         let tempString = display.value.slice(0, -1);
         display.value = tempString;
         firstNumber = Number(display.value);
-        console.log(firstNumber);
     }
 });
 
@@ -68,8 +62,6 @@ clear.addEventListener("click", () => {
         firstNumber = Number(display.value);
         secNumber = undefined;
         operatorAuxilar = undefined;
-        console.log(firstNumber);
-        console.log(`Segundo número ${secNumber}`);
         clear.textContent = "AC";
     }
 });
@@ -85,8 +77,6 @@ operators.forEach((operation) => {
             operatorAuxilar = operation.textContent;
             secNumber = Number(display.value);
             firstNumber = undefined;
-            console.log(firstNumber);
-            console.log(`Segundo número ${secNumber}`);
         }
         else if(operatorAuxilar === "/" && firstNumber === 0)
         {
@@ -94,8 +84,6 @@ operators.forEach((operation) => {
             firstNumber = undefined;
             secNumber = undefined;
             operatorAuxilar = undefined;
-            console.log(firstNumber);
-            console.log(`Segundo número ${secNumber}`);
             clear.textContent = "AC";
         }
         else if(operatorAuxilar !== undefined && firstNumber === undefined)
@@ -116,8 +104,6 @@ operators.forEach((operation) => {
             }
             secNumber = Number(display.value);
             firstNumber = undefined;
-            console.log(firstNumber);
-            console.log(`Segundo número ${secNumber}`);
             operatorAuxilar = operation.textContent;
         }
     })
@@ -134,8 +120,6 @@ equal.addEventListener("click", () => {
             firstNumber = undefined;
             secNumber = undefined;
             operatorAuxilar = undefined;
-            console.log(firstNumber);
-            console.log(`Segundo número ${secNumber}`);
             clear.textContent = "AC";
         }
         else if(operatorAuxilar !== undefined && firstNumber === undefined)
@@ -157,8 +141,6 @@ equal.addEventListener("click", () => {
 
             secNumber = Number(display.value);
             firstNumber = undefined;
-            console.log(firstNumber);
-            console.log(`Segundo número ${secNumber}`);
             operatorAuxilar = undefined;
         }
         
@@ -172,7 +154,6 @@ percentage.addEventListener("click", () => {
         let temporary = Number(display.value / 100);
         display.value = temporary.toString();
         firstNumber = Number(display.value);
-        console.log(firstNumber);
         clear.textContent = "C";
     }
 })
@@ -182,14 +163,12 @@ changeSignal.addEventListener("click", () => {
     {
         display.value = "-" + display.value;
         firstNumber = Number(display.value);
-        console.log(firstNumber);
     }
     else if(display.value != "0" && display.value.charAt(0) == "-")
     {
         let tempDisplay = display.value.slice(1);
         display.value = tempDisplay;
         firstNumber = Number(display.value);
-        console.log(firstNumber);
     }
 })
 
