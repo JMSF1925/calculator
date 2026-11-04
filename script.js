@@ -1,9 +1,11 @@
+//Some variables of the project
 let firstNumber = 0;
 let secNumber;
 let operator;
 let operatorAuxilar;
 let operatorColorAuxiliar;
 
+//Some elements of the page
 const digits = document.querySelectorAll(".normal");
 const display = document.querySelector("input");
 const comma = document.querySelector(".comma");
@@ -14,6 +16,8 @@ const changeSignal = document.querySelector("#change");
 const operators = document.querySelectorAll(".operator");
 const equal = document.querySelector("#equal");
 
+
+//Logic to digit a number in the calculator
 digits.forEach((digit) => {
     digit.addEventListener("click", () => {
         if(display.value === "0" || firstNumber === undefined)
@@ -30,6 +34,19 @@ digits.forEach((digit) => {
         }
     });
 });
+
+//Logic to change the color of the digits
+digits.forEach((digit) => {
+    digit.addEventListener("mouseover", function(e){
+        e.target.style.backgroundColor = "#6B6968";
+    })
+})
+
+digits.forEach((digit) => {
+    digit.addEventListener("mouseout", function(e){
+        e.target.style.backgroundColor = "#474747";
+    })
+})
 
 comma.addEventListener("click", () => {
     if(!display.value.includes("."))
