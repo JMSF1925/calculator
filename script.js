@@ -58,6 +58,14 @@ comma.addEventListener("click", () => {
     }
 });
 
+comma.addEventListener("mouseover", function(e){
+    e.target.style.backgroundColor = "#6B6968";
+})
+
+comma.addEventListener("mouseout", function(e){
+    e.target.style.backgroundColor = "#474747";
+})
+
 deleteDigit.addEventListener("click", () => {
     if(display.value.length === 1)
     {
@@ -210,6 +218,14 @@ changeSignal.addEventListener("click", () => {
         display.value = tempDisplay;
         firstNumber = Number(display.value);
     }
+})
+
+changeSignal.addEventListener("mouseover", function(e){
+    e.target.style.backgroundColor = "#6B6968";
+})
+
+changeSignal.addEventListener("mouseout", function(e){
+    e.target.style.backgroundColor = "#474747";
 })
 
 function add(...values)
