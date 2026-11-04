@@ -81,6 +81,14 @@ deleteDigit.addEventListener("click", () => {
     }
 });
 
+deleteDigit.addEventListener("mouseover", function(e){
+    e.target.style.backgroundColor = "#969493";
+})
+
+deleteDigit.addEventListener("mouseout", function(e){
+    e.target.style.backgroundColor = "#7D7C7C";
+})
+
 clear.addEventListener("click", () => {
     if(display.value !== "0")
     {
@@ -91,6 +99,14 @@ clear.addEventListener("click", () => {
         clear.textContent = "AC";
     }
 });
+
+clear.addEventListener("mouseover", function(e){
+    e.target.style.backgroundColor = "#969493";
+})
+
+clear.addEventListener("mouseout", function(e){
+    e.target.style.backgroundColor = "#7D7C7C";
+})
 
 //Logic of the operations
 
@@ -204,6 +220,14 @@ percentage.addEventListener("click", () => {
         firstNumber = Number(display.value);
         clear.textContent = "C";
     }
+})
+
+percentage.addEventListener("mouseover", function(e){
+    e.target.style.backgroundColor = "#969493";
+})
+
+percentage.addEventListener("mouseout", function(e){
+    e.target.style.backgroundColor = "#7D7C7C";
 })
 
 changeSignal.addEventListener("click", () => {
