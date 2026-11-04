@@ -2,6 +2,7 @@ let firstNumber = 0;
 let secNumber;
 let operator;
 let operatorAuxilar;
+let operatorColorAuxiliar;
 
 const digits = document.querySelectorAll(".normal");
 const display = document.querySelector("input");
@@ -74,24 +75,39 @@ operators.forEach((operation) => {
 
         if(operatorAuxilar === undefined)
         {
+            operatorColorAuxiliar = operation;
+            operatorColorAuxiliar.style.backgroundColor = "white";
+            operatorColorAuxiliar.style.color = "gray";
             operatorAuxilar = operation.textContent;
             secNumber = Number(display.value);
             firstNumber = undefined;
         }
         else if(operatorAuxilar === "/" && firstNumber === 0)
         {
+            operatorColorAuxiliar.style.backgroundColor = "orange";
+            operatorColorAuxiliar.style.color = "white";
             display.value = "ERROR";
             firstNumber = undefined;
             secNumber = undefined;
             operatorAuxilar = undefined;
+            operatorColorAuxiliar = undefined;
             clear.textContent = "AC";
         }
         else if(operatorAuxilar !== undefined && firstNumber === undefined)
         {
+            operatorColorAuxiliar.style.backgroundColor = "orange";
+            operatorColorAuxiliar.style.color = "white";
             operatorAuxilar = operation.textContent;
+            operatorColorAuxiliar = operation;
+            operatorColorAuxiliar.style.backgroundColor = "white";
+            operatorColorAuxiliar.style.color = "gray";
         }
         else if(operatorAuxilar !== undefined && firstNumber !== undefined)
         {
+
+            operatorColorAuxiliar.style.backgroundColor = "orange";
+            operatorColorAuxiliar.style.color = "white";
+
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
 
             if(!Number.isInteger(tempNumber))
@@ -105,6 +121,9 @@ operators.forEach((operation) => {
             secNumber = Number(display.value);
             firstNumber = undefined;
             operatorAuxilar = operation.textContent;
+            operatorColorAuxiliar = operation;
+            operatorColorAuxiliar.style.backgroundColor = "white";
+            operatorColorAuxiliar.style.color = "gray";
         }
     })
 })
@@ -116,18 +135,21 @@ equal.addEventListener("click", () => {
     {
         if(operatorAuxilar === "/" && firstNumber === 0)
         {
+            operatorColorAuxiliar.style.backgroundColor = "orange";
+            operatorColorAuxiliar.style.color = "white";
             display.value = "ERROR";
             firstNumber = undefined;
             secNumber = undefined;
             operatorAuxilar = undefined;
+            operatorColorAuxiliar = undefined;
             clear.textContent = "AC";
-        }
-        else if(operatorAuxilar !== undefined && firstNumber === undefined)
-        {
-            operatorAuxilar = operation.textContent;
         }
         else if(operatorAuxilar !== undefined && firstNumber !== undefined)
         {
+
+            operatorColorAuxiliar.style.backgroundColor = "orange";
+            operatorColorAuxiliar.style.color = "white";
+
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
         
             if(!Number.isInteger(tempNumber))
@@ -142,6 +164,7 @@ equal.addEventListener("click", () => {
             secNumber = Number(display.value);
             firstNumber = undefined;
             operatorAuxilar = undefined;
+            operatorColorAuxiliar = undefined;
         }
         
     }
