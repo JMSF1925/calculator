@@ -224,7 +224,24 @@ equal.addEventListener("click", () => {
         }
         
     }
-    
+});
+
+equal.addEventListener("mousedown", function(e){
+    e.target.style.backgroundColor = "white";
+    e.target.style.color = "gray";
+});
+
+equal.addEventListener("mouseup", function(e){
+    e.target.style.backgroundColor = "orange";
+    e.target.style.color = "white";
+});
+
+equal.addEventListener("mouseover", function(e){
+    e.target.style.backgroundColor = "#F5AD3B";
+});
+
+equal.addEventListener("mouseout", function(e){
+    e.target.style.backgroundColor = "orange";
 });
 
 percentage.addEventListener("click", () => {
