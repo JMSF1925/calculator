@@ -166,7 +166,22 @@ operators.forEach((operation) => {
             operatorColorAuxiliar.style.backgroundColor = "white";
             operatorColorAuxiliar.style.color = "gray";
         }
-    })
+    });
+
+    operation.addEventListener("mouseover", function(e){
+        if(e.target.style.backgroundColor != "white" && e.target.style.color != "gray")
+        {
+            e.target.style.backgroundColor = "#F5AD3B";
+        }
+    });
+
+    operation.addEventListener("mouseout", function(e){
+
+        if(e.target.style.backgroundColor != "white" && e.target.style.color != "gray")
+        {
+            e.target.style.backgroundColor = "orange";
+        }
+    });
 })
 
 //Logic for equal
