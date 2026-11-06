@@ -151,7 +151,7 @@ operators.forEach((operation) => {
 
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
 
-            if(!Number.isInteger(tempNumber))
+            if(!Number.isInteger(tempNumber) && tempNumber.toString().length > 7)
             {
                 display.value = tempNumber.toFixed(5);
             }
@@ -208,7 +208,7 @@ equal.addEventListener("click", () => {
 
             tempNumber = operate(secNumber, operatorAuxilar, firstNumber);
         
-            if(!Number.isInteger(tempNumber))
+            if(!Number.isInteger(tempNumber) && tempNumber.toString().length > 7)
             {
                 display.value = tempNumber.toFixed(5);
             }
